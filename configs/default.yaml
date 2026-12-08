@@ -1,0 +1,34 @@
+source:
+  mode: demo
+  scenario: bottleneck
+  loop: true
+capture:
+  max_width: 768
+  max_fps: 30
+perception:
+  detector: auto
+  provider: cpu
+  weights: ../runtime/models/yolox_nano.onnx
+  flow: dis
+physics:
+  columns: 8
+  rows: 6
+forecast:
+  window_s: 2
+  horizons_s: [2, 5]
+  thresholds:
+    elevated: 42
+    warning: 65
+    critical: 86
+    rise_s: 0.55
+    clear_s: 1.8
+    margin: 8
+    cooldown_s: 10
+zones:
+  - id: floor
+    name: Main floor
+    polygon: [[0, 0], [1, 0], [1, 1], [0, 1]]
+  - id: crossing
+    name: Center crossing
+    polygon: [[0.26, 0.22], [0.79, 0.22], [0.79, 0.82], [0.26, 0.82]]
+storage: ../runtime

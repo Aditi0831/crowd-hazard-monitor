@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: crowd-hazard-monitor
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: CROWD_PUBLIC_DEMO
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "2"
+      - key: OMP_NUM_THREADS
+        value: "2"

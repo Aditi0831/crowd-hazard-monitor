@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <meta name="description" content="Live crowd motion, hazard forecasts, and incident review.">
+  <title>Crowd Monitor</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Crowd Monitor home"><span class="mark" aria-hidden="true">◈</span>Crowd Monitor</a>
+      <nav aria-label="Dashboard sections"><a href="#monitor" class="active">Monitor</a><a href="#signals">Signals</a><a href="#incidents">Incidents</a></nav>
+      <div class="top-end"><span class="connection" id="connection"><i></i> Connecting</span><button id="settings-open" class="button quiet" type="button" hidden>Settings</button></div>
+    </div>
+  </header>
+  <main id="monitor">
+    <section class="overview">
+      <div><div class="eyebrow">OPERATIONS / LIVE VIEW</div><h1>Crowd safety monitor</h1><p id="source-description">Connecting to the video source</p></div>
+      <div class="overview-end"><span id="clock">–</span><span id="run-mode" class="pill">Standby</span></div>
+    </section>
+    <section id="notice" class="notice" aria-live="polite" data-level="NORMAL"><i></i><div><strong id="notice-title">Waiting for telemetry</strong><span id="notice-body">The live feed will appear when the source is ready.</span></div><a href="#incidents">Incident log ↘</a></section>
+
+    <div class="monitor-grid">
+      <section class="panel video-panel" aria-labelledby="feed-title">
+        <header class="panel-head"><div><h2 id="feed-title">Live video</h2><p id="feed-subtitle">Waiting for capture</p></div><span class="pill camera" id="video-status">STANDBY</span></header>
+        <div class="viewport" id="viewport">
+          <canvas id="video" aria-label="Camera footage with crowd analysis overlays"></canvas>
+          <div class="empty-video" id="empty-video"><span aria-hidden="true">◈</span><p>Waiting for the first frame</p></div>
+          <div class="video-stamp" id="video-stamp" hidden></div>
+        </div>
+        <div class="overlay-bar"><strong>Overlays</strong><label><input type="checkbox" data-overlay="boxes" checked> Tracks</label><label><input type="checkbox" data-overlay="trail"> Trails</label><label><input type="checkbox" data-overlay="motion" checked> Motion</label><label><select id="heatmap" aria-label="Heatmap overlay"><option value="off">Heatmap off</option><option value="density">Density</option><option value="pressure">Pressure</option></select></label><label><input type="checkbox" data-overlay="zones" checked> Zones</label></div>
+      </section>
+      <aside class="panel zones-panel" aria-labelledby="zones-title">
+        <header class="panel-head"><div><h2 id="zones-title">Zone status</h2><p>Select a zone to inspect its signals.</p></div><span class="pill" id="zone-count">0 zones</span></header>
+        <div id="zone-list" class="zones"><p class="muted">Waiting for analysis</p></div>
+        <div class="zone-detail"><div class="eyebrow">RISK FORECAST</div><h3 id="detail-name">Selected zone</h3><div class="forecast-values" id="forecast-values"></div><p id="attribution" class="muted">Forecasts start after the observation window fills.</p></div>
+      </aside>
+    </div>
+
+    <section class="signals" id="signals" aria-labelledby="signals-title">
+      <header class="section-head"><div><h2 id="signals-title">Crowd signals</h2><p id="signals-zone">Latest 60 seconds</p></div><span class="pill">60 s window</span></header>
+      <div class="charts">
+        <article class="panel chart" data-metric="density"><header><div><h3>Zone density</h3><p>People per area</p></div><strong>–</strong></header><canvas aria-label="Zone density over time"></canvas></article>
+        <article class="panel chart" data-metric="pressure"><header><div><h3>Crowd pressure</h3><p>Density × motion variance</p></div><strong>–</strong></header><canvas aria-label="Crowd pressure over time"></canvas></article>
+        <article class="panel chart" data-metric="entropy"><header><div><h3>Directional entropy</h3><p>Direction spread</p></div><strong>–</strong></header><canvas aria-label="Directional entropy over time"></canvas></article>
+        <article class="panel chart risk-chart" data-metric="risk"><header><div><h3>Predicted risk</h3><p>0–100 · warning threshold</p></div><strong>–</strong></header><canvas aria-label="Predicted hazard risk over time"></canvas></article>
+      </div>
+    </section>
+
+    <section class="panel incidents" id="incidents" aria-labelledby="incidents-title">
+      <header class="panel-head">
+        <div><h2 id="incidents-title">Incident log</h2><p>Alert transitions, contributing signals, and annotated frames.</p></div>
+        <div class="filters"><select id="zone-filter" aria-label="Filter by zone"><option value="">All zones</option></select><select id="level-filter" aria-label="Filter by severity"><option value="">All levels</option><option>CRITICAL</option><option>WARNING</option><option>ELEVATED</option></select></div>
+      </header>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Time</th><th scope="col">Zone / signal</th><th scope="col">Level</th><th scope="col">Score</th><th scope="col">Contributing signals</th><th scope="col">Frame</th></tr></thead><tbody id="event-rows"><tr><td colspan="6">No incidents recorded.</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <dialog id="settings">
+    <div class="dialog-head"><h2>Monitor settings</h2><button class="button quiet" type="button" data-close="settings" aria-label="Close settings">Close</button></div>
+    <div class="dialog-body">
+      <form id="source-form">
+        <h3>Video source</h3>
+        <label>Source type<select id="source-mode"><option value="demo">Synthetic demo</option><option value="file">Video file</option><option value="webcam">Webcam</option><option value="stream">RTSP / HTTP stream</option></select></label>
+        <label id="scenario-option">Scenario<select id="scenario"><option>normal</option><option>bottleneck</option><option>counterflow</option><option>scatter</option><option>turbulence</option><option>fall</option></select></label>
+        <label id="path-option" hidden>Server file path or stream URL<input id="source-path" maxlength="2048" type="text"></label>
+        <label id="device-option" hidden>Camera index<input id="device" type="number" value="0" min="0" max="63"></label>
+        <label class="inline" id="loop-option" hidden><input id="loop" type="checkbox"> Loop playback</label>
+        <button class="button" type="submit">Apply source</button>
+      </form>
+      <form id="threshold-form">
+        <h3>Alert thresholds</h3>
+        <div class="thresholds"><label>Elevated<input id="elevated" type="number" min="1" max="98" step="1" required></label><label>Warning<input id="warning" type="number" min="2" max="99" step="1" required></label><label>Critical<input id="critical" type="number" min="3" max="100" step="1" required></label></div>
+        <button class="button" type="submit">Apply thresholds</button>
+      </form>
+      <div class="reload"><button class="button quiet" id="reload" type="button">Reload YAML</button><p class="muted">Apply zone polygons and calibration from the server configuration.</p></div>
+      <p id="settings-status" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="snapshot"><div class="dialog-head"><h2>Incident frame</h2><button class="button quiet" type="button" data-close="snapshot">Close</button></div><img id="snapshot-image" alt="Annotated incident frame"></dialog>
+</body>
+</html>
