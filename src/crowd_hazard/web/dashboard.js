@@ -238,13 +238,16 @@ function updateNotice(data) {
   const order = {NORMAL: 0,ELEVATED: 1,WARNING: 2,CRITICAL: 3};
   const top = [...data.zones].sort((a, b) => order[b.level] - order[a.level] || b.risk.score - a.risk.score)[0];
   const level = top.level;
+  const awaitingConfirmation = level === "NORMAL" && top.risk.ready && top.risk.score >= (config?.thresholds.elevated ?? 55);
   $("#notice").dataset.level = level;
-  const title = level === "NORMAL" ? (top.risk.ready ? "All zones normal" : "Collecting motion history")
+  const title = level === "NORMAL" ? (top.risk.ready ? "No active alert" : "Collecting motion history")
     : level[0] + level.slice(1).toLowerCase() + " · " + top.name;
-  $("#notice-title").textContent = title;
-  $("#notice-body").textContent = level === "NORMAL"
-    ? (top.risk.ready ? "No active alert." : "Waiting for the first forecast.")
+  const description = level === "NORMAL"
+    ? (awaitingConfirmation ? top.name + " · checking whether higher risk persists."
+      : top.risk.ready ? "Monitoring all zones." : "Waiting for the first forecast.")
     : (categories[top.risk.category] || "Elevated crowd activity") + " · risk " + top.risk.score.toFixed(0) + "/100";
+  if ($("#notice-title").textContent !== title) $("#notice-title").textContent = title;
+  if ($("#notice-body").textContent !== description) $("#notice-body").textContent = description;
   const key = data.zones.map((z) => z.id + "/" + z.level).join(",");
   if (key !== lastEventKey) {
     lastEventKey = key;

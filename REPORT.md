@@ -66,11 +66,11 @@ signals cross a threshold.
 
 ### Alerts and storage
 
-The alert state machine has four levels. Thresholds default to 42 for
-Elevated, 65 for Warning, and 86 for Critical. Escalation requires a
-sustained signal for 0.55 seconds. Clearing uses a lower threshold and
-a 1.8-second hold. SQLite stores event timestamps, the affected zone,
-feature values, and the path to an annotated JPEG.
+The alert state machine has four levels. Thresholds default to 55 for
+Elevated, 65 for Warning, and 86 for Critical. Elevated requires a sustained
+signal for 1.4 seconds. Warning and Critical require 0.55 seconds. Clearing
+uses a lower threshold and a 1.8-second hold. SQLite stores event timestamps,
+the affected zone, feature values, and the path to an annotated JPEG.
 
 ### Dashboard and API
 
@@ -102,11 +102,12 @@ in any zone.
 | Scatter | 3/3 | 3.63–4.13 s |
 | Turbulence | 3/3 | 3.89–4.25 s |
 | Fall | 3/3 | 0.47–0.76 s |
-| Normal | 0/3 Warning or Critical | No incident onset |
+| Normal | 0/3 at any alert level | No incident onset |
 
-The 15 automated tests cover the physics calculations, tracking through a gap,
+The 17 automated tests cover the physics calculations, tracking through a gap,
 alert timing, event snapshots, API responses, a hosted-mode WebSocket feed,
-and all six scenarios read back from encoded MP4 files.
+and all six scenarios read back from encoded MP4 files. The three encoded
+normal-flow clips completed without an alert.
 
 Separate smoke checks decoded an HTTP MJPEG stream and exercised the five
 dataset adapters and annotated video manifest with fixtures. Webcam and RTSP

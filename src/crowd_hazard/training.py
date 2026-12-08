@@ -107,17 +107,19 @@ def forecast_evaluation(config: AppConfig, artifact: Path, runs: list[Run]) -> d
         predictor = Forecaster(config.forecast.model_copy(update={"artifact": artifact}))
         state = AlertMachine(config.forecast.thresholds)
         first_warning = None
+        raised_alerts = 0
         peak = 0.
         for row in run.examples:
             result = predictor.step(row.stats, row.time)
-            level, _ = state.step(row.stats.id, result.score, row.time)
+            level, raised = state.step(row.stats.id, result.score, row.time)
+            raised_alerts += int(raised)
             peak = max(peak, result.score)
             if level >= Level.WARNING and first_warning is None:
                 first_warning = row.time
         group = report.setdefault(run.scenario, [])
         group.append({
             "sample": run.name, "peak_score": round(peak, 1),
-            "warning_s": first_warning,
+            "warning_s": first_warning, "raised_alerts": raised_alerts,
             "lead_s": (round(run.onset - first_warning, 2)
                        if first_warning is not None and run.scenario != "normal" else None),
         })

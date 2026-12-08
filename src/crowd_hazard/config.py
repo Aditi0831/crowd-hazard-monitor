@@ -106,10 +106,11 @@ class Physics(Settings):
 
 
 class Thresholds(Settings):
-    elevated: float = Field(gt=0, lt=100, default=42)
+    elevated: float = Field(gt=0, lt=100, default=55)
     warning: float = Field(gt=0, lt=100, default=65)
     critical: float = Field(gt=0, le=100, default=86)
     rise_s: float = Field(ge=0, le=30, default=0.55)
+    elevated_rise_s: float = Field(ge=0, le=30, default=1.4)
     clear_s: float = Field(ge=0, le=60, default=1.8)
     margin: float = Field(ge=0, le=30, default=8)
     cooldown_s: float = Field(ge=0, le=300, default=10)

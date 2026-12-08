@@ -8,7 +8,8 @@ from crowd_hazard.pipeline import Pipeline, annotate, encode
 from crowd_hazard.simulator import Simulation, generate_video
 
 
-@pytest.mark.parametrize("scenario,seed", [("normal", 62000), ("bottleneck", 2026),
+@pytest.mark.parametrize("scenario,seed", [("normal", 62000), ("normal", 62006), ("normal", 62012),
+                                           ("bottleneck", 2026),
                                            ("counterflow", 62002), ("scatter", 62003),
                                            ("turbulence", 62004), ("fall", 62005)])
 def test_encoded_video_warning_lead(tmp_path, scenario, seed):
@@ -22,7 +23,7 @@ def test_encoded_video_warning_lead(tmp_path, scenario, seed):
         assert result.jpeg[:2] == b"\xff\xd8"
     warnings = [(t, z) for t, z in alerts if z["level"] in {"WARNING", "CRITICAL"}]
     if scenario == "normal":
-        assert warnings == []
+        assert alerts == []
     else:
         assert warnings
         assert warnings[0][0] < 10, warnings[0]

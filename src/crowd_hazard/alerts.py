@@ -38,11 +38,13 @@ class AlertMachine:
         if state.pending != desired:
             state.pending = desired
             state.since = t
-        wait = self.config.rise_s if desired > state.level else self.config.clear_s
+        rising = desired > state.level
+        wait = self.config.clear_s
+        if rising:
+            wait = self.config.elevated_rise_s if desired == Level.ELEVATED else self.config.rise_s
         if desired == state.level or t - state.since + 1e-9 < wait:
             return state.level, False
-        higher = desired > state.level
         state.level = desired
-        if higher and desired >= Level.WARNING:
+        if rising and desired >= Level.WARNING:
             state.warning_at = t
-        return state.level, higher
+        return state.level, rising

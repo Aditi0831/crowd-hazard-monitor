@@ -23,7 +23,7 @@ def test_tracker_keeps_identity_on_low_score_and_gap():
 
 
 def test_alert_debounce_clear_cooldown_and_critical_escalation():
-    machine = AlertMachine(Thresholds(rise_s=.5, clear_s=1., cooldown_s=5))
+    machine = AlertMachine(Thresholds(rise_s=.5, elevated_rise_s=.5, clear_s=1., cooldown_s=5))
     assert machine.step("a", 70, 0) == (Level.NORMAL, False)
     assert machine.step("a", 13, .4) == (Level.NORMAL, False)
     assert machine.step("a", 70, .5) == (Level.NORMAL, False)

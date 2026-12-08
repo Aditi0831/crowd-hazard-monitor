@@ -17,10 +17,11 @@ forecast:
   window_s: 2
   horizons_s: [2, 5]
   thresholds:
-    elevated: 42
+    elevated: 55
     warning: 65
     critical: 86
     rise_s: 0.55
+    elevated_rise_s: 1.4
     clear_s: 1.8
     margin: 8
     cooldown_s: 10
