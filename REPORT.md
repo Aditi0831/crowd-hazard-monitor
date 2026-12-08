@@ -108,6 +108,11 @@ The 15 automated tests cover the physics calculations, tracking through a gap,
 alert timing, event snapshots, API responses, a hosted-mode WebSocket feed,
 and all six scenarios read back from encoded MP4 files.
 
+Separate smoke checks decoded an HTTP MJPEG stream and exercised the five
+dataset adapters and annotated video manifest with fixtures. Webcam and RTSP
+capture still need checks on physical devices. CUDA throughput remains
+unmeasured.
+
 | CPU benchmark | Frames | Throughput | Peak working set |
 | --- | ---: | ---: | ---: |
 | Synthetic bottleneck video | 300 | 54.1 FPS | 128.3 MiB |
@@ -120,11 +125,14 @@ estimate of the false-warning rate at a real venue.
 
 ## 5. Deployment and operation
 
-The source is in a private repository under Aditi0831. The Render Blueprint
-builds the Docker image and starts a read-only public demo with a synthetic
-feed. Render Free services sleep after inactivity and discard local SQLite and
-snapshot files when the instance restarts. Use local mode for saved incident
-history and your own camera sources. [Render free services](https://render.com/docs/free)
+The source is in a private repository under Aditi0831. The service was deployed
+through Render in Brave. The deployed video, charts, incident log, and annotated
+snapshot were verified in Brave. [Private GitHub repository](https://github.com/Aditi0831/crowd-hazard-monitor) · [Live Render demo](https://crowd-hazard-monitor.onrender.com/)
+
+The public service runs a synthetic feed with read-only settings. Render Free
+services sleep after inactivity and discard local SQLite and snapshot files when
+the instance restarts. Use local mode for saved incident history and your own
+camera sources. [Render free services](https://render.com/docs/free)
 
 Run `crowd-hazard serve --demo bottleneck` for the local demo,
 `python benchmark.py --demo bottleneck` for profiling, and

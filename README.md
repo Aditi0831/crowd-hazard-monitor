@@ -4,6 +4,8 @@ A live crowd-analysis dashboard that tracks motion, estimates how conditions
 are changing, and records the signals behind each alert. Run the synthetic
 demo immediately or use a local MP4, AVI, webcam, or RTSP/HTTP stream.
 
+Open the [live Render demo](https://crowd-hazard-monitor.onrender.com/).
+
 ## Setup and quickstart
 
 Use Python 3.11–3.14. In PowerShell, run these commands from the repository root.
