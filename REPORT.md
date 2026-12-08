@@ -126,9 +126,9 @@ estimate of the false-warning rate at a real venue.
 
 ## 5. Deployment and operation
 
-The source is in a private repository under Aditi0831. The service was deployed
+The source is in a public repository under Aditi0831. The service was deployed
 through Render in Brave. The deployed video, charts, incident log, and annotated
-snapshot were verified in Brave. [Private GitHub repository](https://github.com/Aditi0831/crowd-hazard-monitor) · [Live Render demo](https://crowd-hazard-monitor.onrender.com/)
+snapshot were verified in Brave. [GitHub repository](https://github.com/Aditi0831/crowd-hazard-monitor) · [Live Render demo](https://crowd-hazard-monitor.onrender.com/)
 
 The public service runs a synthetic feed with read-only settings. Render Free
 services sleep after inactivity and discard local SQLite and snapshot files when
